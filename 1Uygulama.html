@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayısal Sıralama Uygulaması - Minimalist</title>
+    
+    <style>
+        /* Sadece temel işlevsellik ve okunabilirlik */
+        body { 
+            font-family: sans-serif;
+            padding: 20px; 
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .kutu { 
+            max-width: 350px; 
+            width: 100%;
+            padding: 20px; 
+            border: 1px solid #333; /* Belirgin siyah kenarlık */
+            border-radius: 0; /* Köşesiz */
+        }
+
+        h1 { 
+            color: #000; 
+            text-align: center; 
+            margin-bottom: 20px;
+            font-size: 20px;
+            text-transform: uppercase;
+        }
+        
+        .giris-grup {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        input[type="number"] { 
+            flex-grow: 1;
+            padding: 8px; 
+            border: 1px solid #000; 
+            border-radius: 0;
+            font-size: 14px;
+        }
+        
+        input[type="number"]:focus {
+            outline: 2px solid #000; /* Odaklanıldığında kalın siyah çizgi */
+            outline-offset: 0;
+        }
+
+        button { 
+            padding: 8px 12px; 
+            border: 1px solid #000; 
+            border-radius: 0;
+            cursor: pointer; 
+            color: #000; 
+            background-color: #fff;
+            font-size: 14px;
+            transition: background-color 0.1s;
+        }
+        
+        #ekleButton:hover, #siralaButton:hover { 
+            background-color: #eee; 
+        }
+
+        #siralaButton { 
+            width: 100%; 
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .gosterim { 
+            margin-top: 15px; 
+            padding: 10px; 
+            border: 1px solid #000; 
+            background-color: #f5f5f5; /* Hafif arka plan ayırıcı */
+        }
+        
+        .gosterim h4 {
+            color: #000;
+            margin: 0 0 5px 0;
+            font-size: 13px;
+            font-weight: normal;
+            border-bottom: 1px dashed #999;
+            padding-bottom: 3px;
+        }
+        
+        .gosterim p {
+            font-size: 14px;
+            color: #000;
+            font-family: monospace; /* Dizinin daha teknik görünmesi için */
+        }
+
+        .sirali-sonuc { 
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kutu">
+        <h1>Sayısal Sıralama Aracı</h1>
+        
+        <div class="giris-grup">
+            <input type="number" id="sayiGiris" placeholder="Sayı gir (Örn: 5, 23, 1)">
+            <button id="ekleButton" onclick="ekle()">EKLE</button>
+        </div>
+        
+        <button id="siralaButton" onclick="sirala()">SIRALA VE SONUCU GÖSTER</button>
+
+        <div class="gosterim">
+            <h4>MEVCUT DİZİ:</h4>
+            <p id="mevcutDizi">[]</p>
+        </div>
+        
+        <div class="gosterim sirali-sonuc">
+            <h4>SIRALANMIŞ SONUÇ:</h4>
+            <p id="siraliSonuc">Sıralama bekleniyor.</p>
+        </div>
+    </div>
+
+    <script>
+        let sayilar = [];
+        const girisAlani = document.getElementById('sayiGiris');
+        const mevcutGosterim = document.getElementById('mevcutDizi');
+        const siraliSonuc = document.getElementById('siraliSonuc');
+
+        function guncelle() {
+            mevcutGosterim.textContent = `[${sayilar.join(', ')}]`;
+        }
+
+        function ekle() {
+            const deger = girisAlani.value;
+
+            if (deger === "" || isNaN(deger)) {
+                alert("Geçerli bir sayı giriniz.");
+                return;
+            }
+
+            sayilar.push(Number(deger));
+            girisAlani.value = "";
+            girisAlani.focus();
+            guncelle();
+        }
+
+        function sirala() {
+            if (sayilar.length === 0) {
+                siraliSonuc.textContent = "Dizi boş, sıralanamaz.";
+                return;
+            }
+            
+            const siralanmisDizi = [...sayilar].sort((a, b) => a - b);
+            
+            siraliSonuc.textContent = `[${siralanmisDizi.join(' < ')}]`;
+        }
+        
+        guncelle();
+    </script>
+
+</body>
+</html>
